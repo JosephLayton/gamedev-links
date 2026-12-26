@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dev Drawer: Godot links</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <h1>Dev Drawer</h1>
+  <label class="search">
+    <span class="sr">Search all folders</span>
+    <input id="search" type="search" placeholder="Search all folders" autocomplete="off">
+    <kbd aria-hidden="true">/</kbd>
+  </label>
+</header>
+
+<main class="cabinet">
+  <div id="tabs" class="tabs" role="tablist" aria-label="Folders"></div>
+  <section id="folder" class="folder" role="tabpanel" tabindex="-1">
+    <div class="intro">
+      <h2 id="title"></h2>
+      <p id="about"></p>
+    </div>
+    <div class="inside">
+      <nav id="dividers" class="dividers" aria-label="Subfolders"></nav>
+      <div id="sheet" class="sheet"></div>
+    </div>
+  </section>
+  <p id="status" class="sr" role="status"></p>
+</main>
+
+<script src="links.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
