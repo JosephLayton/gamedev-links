@@ -6,31 +6,50 @@
 <title>Dev Drawer: Godot links</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>
+  // Set the colour mode before the page draws, so it never flashes the wrong one.
+  try { if (localStorage.getItem("theme") === "dracula") document.documentElement.dataset.theme = "dracula"; } catch {}
+</script>
 </head>
 <body>
-<header class="top">
-  <h1>Dev Drawer</h1>
-  <label class="search">
-    <span class="sr">Search all folders</span>
-    <input id="search" type="search" placeholder="Search all folders" autocomplete="off">
-    <kbd aria-hidden="true">/</kbd>
-  </label>
-</header>
-
-<main class="cabinet">
-  <div id="tabs" class="tabs" role="tablist" aria-label="Folders"></div>
-  <section id="folder" class="folder" role="tabpanel" tabindex="-1">
-    <div class="intro">
-      <h2 id="title"></h2>
-      <p id="about"></p>
+<main class="window">
+  <header class="toolbar">
+    <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+    <h1>Dev Drawer</h1>
+    <div class="nav">
+      <button id="back" type="button" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button id="forward" type="button" aria-label="Forward"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button id="up" type="button" aria-label="Up to the whole folder"><svg viewBox="0 0 24 24"><path d="M12 19V6M6 11l6-6 6 6"/></svg></button>
     </div>
-    <div class="inside">
-      <nav id="dividers" class="dividers" aria-label="Subfolders"></nav>
+    <div class="theme" role="group" aria-label="Color mode">
+      <button id="day" type="button">Day</button>
+      <button id="night" type="button">Night</button>
+    </div>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>
+      <span class="sr">Search all folders</span>
+      <input id="search" type="search" placeholder="Search" autocomplete="off">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+  </header>
+
+  <div id="tabs" class="tabs" role="tablist" aria-label="Folders"></div>
+
+  <section id="folder" class="folder" role="tabpanel" tabindex="-1">
+    <nav id="dividers" class="sidebar" aria-label="Subfolders"></nav>
+    <div class="pane">
+      <div class="intro">
+        <h2 id="title"></h2>
+        <p id="about"></p>
+      </div>
+      <div class="columns" aria-hidden="true"><span>Name</span><span>What it's for</span></div>
       <div id="sheet" class="sheet"></div>
     </div>
   </section>
+
+  <footer id="path" class="path"></footer>
   <p id="status" class="sr" role="status"></p>
 </main>
 

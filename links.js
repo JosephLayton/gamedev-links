@@ -10,7 +10,7 @@ const C = (name) => `${D}classes/class_${name.toLowerCase()}.html`;
 
 window.FOLDERS = [
   {
-    id: "workflow", name: "Workflow", color: "#4fc3d9",
+    id: "workflow", name: "Workflow", color: "#6bcbfb",
     about: "Claude Code driving Godot, Blender and Aseprite, then testing what came out.",
     subs: [
       { name: "Claude Code", links: [
@@ -43,7 +43,7 @@ window.FOLDERS = [
     ],
   },
   {
-    id: "code", name: "GDScript", color: "#6f8cff",
+    id: "code", name: "GDScript", color: "#8aa6ff",
     about: "The language, how to structure a project, and saving data.",
     subs: [
       { name: "Language", links: [
@@ -67,7 +67,7 @@ window.FOLDERS = [
     ],
   },
   {
-    id: "shaders", name: "Shaders", color: "#c58bff",
+    id: "shaders", name: "Shaders", color: "#d49bf5",
     about: "Spatial, canvas, sky and particle shaders in Godot's shading language.",
     subs: [
       { name: "Godot reference", links: [
@@ -91,7 +91,7 @@ window.FOLDERS = [
     ],
   },
   {
-    id: "procgen", name: "Procedural generation", color: "#4fbf7a",
+    id: "procgen", name: "Procedural generation", color: "#7fd68c",
     about: "Terrain, meshes, plants and layouts built by code at runtime.",
     subs: [
       { name: "Meshes", links: [
@@ -119,7 +119,7 @@ window.FOLDERS = [
     ],
   },
   {
-    id: "world", name: "3D and physics", color: "#ff8a65",
+    id: "world", name: "3D and physics", color: "#ffa766",
     about: "Scenes, lighting, movement, vehicles and frame rate.",
     subs: [
       { name: "Scene and lighting", links: [
@@ -147,7 +147,7 @@ window.FOLDERS = [
     ],
   },
   {
-    id: "art", name: "Art pipeline", color: "#ff7096",
+    id: "art", name: "Art pipeline", color: "#ff8fab",
     about: "Getting models, textures and sprites from the tool into the game.",
     subs: [
       { name: "Blender", links: [
@@ -170,7 +170,7 @@ window.FOLDERS = [
     ],
   },
   {
-    id: "audio", name: "Audio", color: "#ffc247",
+    id: "audio", name: "Audio", color: "#ffd45c",
     about: "Playing sounds, and generating them in code.",
     subs: [
       { name: "In Godot", links: [
@@ -188,7 +188,7 @@ window.FOLDERS = [
     ],
   },
   {
-    id: "ui", name: "UI and 2D", color: "#a3b566",
+    id: "ui", name: "UI and 2D", color: "#7fdbc8",
     about: "Menus, HUDs, code-drawn graphics and game feel.",
     subs: [
       { name: "Interface", links: [
@@ -210,7 +210,7 @@ window.FOLDERS = [
     ],
   },
   {
-    id: "ship", name: "Shipping", color: "#9db4c8",
+    id: "ship", name: "Shipping", color: "#b7c3cf",
     about: "Builds, multiplayer and store pages.",
     subs: [
       { name: "Export", links: [

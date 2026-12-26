@@ -6,6 +6,19 @@
   const total = (folder) => folder.subs.reduce((n, s) => n + s.links.length, 0);
   let current = folders[0], sub = null; // sub === null means "Everything"
 
+  const svg = (body, box = "0 0 24 24") => {
+    const holder = document.createElement("span");
+    holder.innerHTML = `<svg viewBox="${box}" aria-hidden="true">${body}</svg>`;
+    return holder.firstChild;
+  };
+  const folderLine = () => svg('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/>');
+  const linkIcon = () => svg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 15l6-6M10 9h5v5"/>');
+  // The macOS-style folder: darker back with its curved tab, lighter front, two creases.
+  const folderIcon = () => svg(`
+    <path style="fill:color-mix(in srgb, var(--c) 76%, #003a66)" d="M2 9Q2 2 9 2H21C27 2 28 9 35 9H55Q62 9 62 16V42Q62 49 55 49H9Q2 49 2 42Z"/>
+    <rect style="fill:var(--c)" x="2" y="15" width="60" height="36" rx="7"/>
+    <path style="stroke:#fff;stroke-opacity:.45;stroke-width:.8" d="M3 43H61M3 46H61"/>`, "0 0 64 52");
+
   function el(tag, props = {}, ...children) {
     const node = Object.assign(document.createElement(tag), props);
     node.append(...children);
@@ -23,9 +36,10 @@
     const host = new URL(url).hostname.replace(/^www\./, "");
     return el("li", {},
       el("a", { className: "link", href: url, target: "_blank", rel: "noopener noreferrer" },
-        el("span", {},
-          el("span", { className: "name" }, ...marked(name, words)),
-          el("span", { className: "host" }, host)),
+        el("span", { className: "file" }, linkIcon(),
+          el("span", {},
+            el("span", { className: "name" }, ...marked(name, words)),
+            el("span", { className: "host" }, host))),
         el("span", { className: "desc" }, ...marked(desc, words))));
   }
 
@@ -37,6 +51,11 @@
     sheet.classList.remove("turn");
     void sheet.offsetWidth; // restart the animation
     sheet.classList.add("turn");
+  }
+
+  function showPath(parts, count) {
+    $("path").replaceChildren(folderLine(), el("span", { textContent: "Dev Drawer" }), ...parts.flatMap((p) => [el("span", { textContent: "›" }), folderLine(), el("span", { textContent: p })]),
+      el("span", { className: "total", textContent: `${count} ${count === 1 ? "item" : "items"}` }));
   }
 
   function renderTabs(searching) {
@@ -58,14 +77,17 @@
     const entries = [{ name: "Everything", value: null, count: total(current) },
       ...current.subs.map((s) => ({ name: s.name, value: s, count: s.links.length }))];
     dividers.replaceChildren(...entries.map(({ name, value, count }) => {
-      const button = el("button", { type: "button", className: "divider", onclick: () => go(current, value) },
-        el("span", { textContent: name }), el("span", { textContent: count }));
+      const button = el("button", { type: "button", className: value ? "divider" : "divider root", onclick: () => go(current, value) },
+        folderLine(), el("span", { textContent: value ? name : current.name }), el("span", { className: "count", textContent: count }));
       button.setAttribute("aria-pressed", value === sub);
       return button;
     }));
 
     sheet.replaceChildren(...(sub ? [sub] : current.subs).flatMap((s) => section(s.name, s.links, [])));
     $("status").textContent = "";
+    showPath([current.name, ...(sub ? [sub.name] : [])], sub ? sub.links.length : total(current));
+    $("up").disabled = !sub;
+    sheet.scrollTop = 0;
     turn();
   }
 
@@ -92,6 +114,9 @@
     $("title").textContent = "Search results";
     $("about").textContent = summary;
     $("status").textContent = summary;
+    showPath(["Search"], count);
+    $("up").disabled = true;
+    sheet.scrollTop = 0;
     sheet.replaceChildren(...(count ? hits : [el("div", { className: "empty" },
       el("p", { textContent: "Nothing filed under that. Try a shorter word, such as “noise” or “water”." }),
       el("button", { type: "button", textContent: "Clear search", onclick: () => { clearSearch(); search.focus(); } }))]));
@@ -121,7 +146,8 @@
   }
 
   tabs.append(...folders.map((folder) => {
-    const tab = el("button", { type: "button", className: "tab", id: `tab-${folder.id}`, textContent: folder.name, onclick: () => go(folder) });
+    const tab = el("button", { type: "button", className: "tab", id: `tab-${folder.id}`, onclick: () => go(folder) },
+      folderIcon(), el("span", { className: "label", textContent: folder.name }));
     tab.setAttribute("role", "tab");
     tab.setAttribute("aria-controls", "folder");
     tab.style.setProperty("--c", folder.color);
@@ -151,6 +177,33 @@
       clearSearch();
     }
   });
+
+  $("back").onclick = () => history.back();
+  $("forward").onclick = () => history.forward();
+  $("up").onclick = () => go(current);
+  // Where the browser can say whether there is history to move through, grey out the arrows.
+  const syncArrows = () => {
+    if (!window.navigation) return;
+    $("back").disabled = !navigation.canGoBack;
+    $("forward").disabled = !navigation.canGoForward;
+  };
+  window.navigation?.addEventListener("currententrychange", syncArrows);
+  syncArrows();
+
+  const root = document.documentElement;
+  const setTheme = (night) => {
+    if (night) root.dataset.theme = "dracula";
+    else delete root.dataset.theme;
+    $("day").setAttribute("aria-pressed", !night);
+    $("night").setAttribute("aria-pressed", night);
+  };
+  const choose = (night) => {
+    setTheme(night);
+    try { localStorage.setItem("theme", night ? "dracula" : "light"); } catch {} // storage can be blocked
+  };
+  $("day").onclick = () => choose(false);
+  $("night").onclick = () => choose(true);
+  setTheme(root.dataset.theme === "dracula");
 
   window.addEventListener("hashchange", readHash);
   readHash();
